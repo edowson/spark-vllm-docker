@@ -52,6 +52,9 @@ ENV UV_HTTP_RETRIES=10
 # Set the base directory environment variable
 ENV VLLM_BASE_DIR=/workspace/vllm
 
+# use to https for updates
+RUN sed -i 's|http://|https://|g' /etc/apt/sources.list.d/ubuntu.sources
+
 # 1. Install Build Dependencies & Ccache
 # Added ccache to enable incremental compilation caching
 RUN apt update && \
